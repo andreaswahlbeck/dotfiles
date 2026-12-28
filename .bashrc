@@ -49,3 +49,7 @@ fi
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 export JAVA_HOME=`/usr/libexec/java_home -v 23`
 . "$HOME/.cargo/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/andreas.wahlbeck/.local/bin:$PATH"

@@ -9,6 +9,7 @@ compinit
 export PATH="~/bin:/opt/homebrew/bin:$PATH"
 export PATH="$PATH:$HOME/Library/Android/sdk/platform-tools"
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="$PATH:/opt/homebrew/opt/libpq/bin"
 
 ### ZSH stuff
 export ZSH_PLUGINS=~/.zsh_local_gitclones/plugins
@@ -80,3 +81,7 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && source "/opt/homebrew/opt/nvm/nvm.sh" # This loads nvm
 # set JAVA_HOME to jvm in Android Studio
 /usr/libexec/java_home -v 21.0.6 &>/dev/null && export JAVA_HOME=$(/usr/libexec/java_home -v 21.0.6)
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/andreas.wahlbeck/.local/bin:$PATH"
