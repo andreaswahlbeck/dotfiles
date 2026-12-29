@@ -7,7 +7,11 @@ alias tsnode='node --import=tsx'
 
 
 # Website shortcuts
-alias gcp='open "https://console.cloud.google.com/welcome?authuser=1"'
+if [ "$(uname)" = "Darwin" ]; then
+  alias gcp='open "https://console.cloud.google.com/welcome?authuser=1"'
+else
+  alias gcp='xdg-open "https://console.cloud.google.com/welcome?authuser=1"'
+fi
 
 
 alias timecurl='curl --silent --show-error --location --output /dev/null \

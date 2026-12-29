@@ -1,5 +1,9 @@
 # Website shortcuts
-alias gcpc='open "https://console.cloud.google.com/welcome?authuser=1"'
+if [ "$(uname)" = "Darwin" ]; then
+  alias gcpc='open "https://console.cloud.google.com/welcome?authuser=1"'
+else
+  alias gcpc='xdg-open "https://console.cloud.google.com/welcome?authuser=1"'
+fi
 
 alias gcpa='gcloud auth login --update-adc'
 alias tsnode='node --import=tsx'

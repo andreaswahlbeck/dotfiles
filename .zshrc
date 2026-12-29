@@ -1,3 +1,10 @@
+### ZSH stuff
+export ZSH_PLUGINS="$HOME/.zsh_local_gitclones/plugins"
+export ZSH_THEMES="$HOME/.zsh_local_gitclones/themes"
+
+# Add zsh-completions to fpath before compinit runs
+[ -d "$ZSH_PLUGINS/zsh-completions/src" ] && fpath=("$ZSH_PLUGINS/zsh-completions/src" $fpath)
+
 # OPENSPEC:START
 # OpenSpec shell completions configuration
 fpath=("$HOME/.zsh/completions" $fpath)
@@ -5,15 +12,10 @@ autoload -Uz compinit
 compinit
 # OPENSPEC:END
 
-#export PATH="/opt/homebrew/bin:/opt/homebrew/opt/openjdk/bin:$PATH"
-export PATH="~/bin:/opt/homebrew/bin:$PATH"
-export PATH="$PATH:$HOME/Library/Android/sdk/platform-tools"
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="$PATH:/opt/homebrew/opt/libpq/bin"
-
-### ZSH stuff
-export ZSH_PLUGINS=~/.zsh_local_gitclones/plugins
-export ZSH_THEMES=~/.zsh_local_gitclones/themes
+export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
+[ -d "/opt/homebrew/bin" ] && export PATH="/opt/homebrew/bin:$PATH"
+[ -d "/opt/homebrew/opt/libpq/bin" ] && export PATH="$PATH:/opt/homebrew/opt/libpq/bin"
+[ -d "$HOME/Library/Android/sdk/platform-tools" ] && export PATH="$PATH:$HOME/Library/Android/sdk/platform-tools"
 
 setopt SHARE_HISTORY
 export HISTFILE=~/.zsh_history
@@ -33,21 +35,10 @@ setopt HIST_FIND_NO_DUPS
 command -v fzf &>/dev/null && source <(fzf --zsh)
 
 ### ---- PLUGINS & THEMES -----------------------------------
-source $ZSH_THEMES/spaceship-prompt/spaceship.zsh-theme
+[ -f "$ZSH_THEMES/spaceship-prompt/spaceship.zsh-theme" ] && source "$ZSH_THEMES/spaceship-prompt/spaceship.zsh-theme"
 
-source $ZSH_PLUGINS/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
-source $ZSH_PLUGINS/zsh-autosuggestions/zsh-autosuggestions.zsh
-
-### ZSH Completions
-# export ZSH_DISABLE_COMPFIX="true"
-fpath=($ZSH_PLUGINS/zsh-completions/src $fpath)
-# for brew zsh completions
-# if type brew &>/dev/null; then
-#     FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
-
-#     autoload -Uz compinit
-#     compinit
-# fi
+[ -f "$ZSH_PLUGINS/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh" ] && source "$ZSH_PLUGINS/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"
+[ -f "$ZSH_PLUGINS/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && source "$ZSH_PLUGINS/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 ### --- Spaceship Config ------------------------------------
 
@@ -70,18 +61,20 @@ SPACESHIP_CHAR_SYMBOL="❯"
 SPACESHIP_CHAR_SUFFIX=" "
 
 # aliases
-[ -e $HOME/dotfiles/.zsh_aliases ] && source $HOME/dotfiles/.zsh_aliases
-[ -e $HOME/dotfiles/.zsh_git_aliases ] && source $HOME/dotfiles/.zsh_git_aliases
+[ -e "$HOME/dotfiles/.zsh_aliases" ] && source "$HOME/dotfiles/.zsh_aliases"
+[ -e "$HOME/dotfiles/.zsh_git_aliases" ] && source "$HOME/dotfiles/.zsh_git_aliases"
 
 # init tools
-[ -e $HOME/.cargo/env ] && source "$HOME/.cargo/env"
+[ -e "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
 [ -f '/opt/homebrew/share/google-cloud-sdk/path.zsh.inc' ] && source '/opt/homebrew/share/google-cloud-sdk/path.zsh.inc'
 [ -f '/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc' ] && source '/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc'
 export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && source "/opt/homebrew/opt/nvm/nvm.sh" # This loads nvm
-# set JAVA_HOME to jvm in Android Studio
-/usr/libexec/java_home -v 21.0.6 &>/dev/null && export JAVA_HOME=$(/usr/libexec/java_home -v 21.0.6)
-
-
-# Added by Antigravity CLI installer
-export PATH="/Users/andreas.wahlbeck/.local/bin:$PATH"
+if [ -s "/opt/homebrew/opt/nvm/nvm.sh" ]; then
+  source "/opt/homebrew/opt/nvm/nvm.sh"
+elif [ -s "$NVM_DIR/nvm.sh" ]; then
+  source "$NVM_DIR/nvm.sh"
+fi
+# set JAVA_HOME to jvm in Android Studio (macOS)
+if [ -x /usr/libexec/java_home ] && /usr/libexec/java_home -v 21.0.6 &>/dev/null; then
+  export JAVA_HOME="$(/usr/libexec/java_home -v 21.0.6)"
+fi

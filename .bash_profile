@@ -1,12 +1,10 @@
 # The following lines were added by Docker Desktop to add commands to your PATH.
-export PATH="$PATH:/Users/andreas.wahlbeck/.docker/bin"
+[ -d "$HOME/.docker/bin" ] && export PATH="$PATH:$HOME/.docker/bin"
 # End of Docker Desktop section.
 
 if [ -f ~/.bashrc ]; then
   source ~/.bashrc
 fi
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
-
-# Added by Antigravity CLI installer
-export PATH="/Users/andreas.wahlbeck/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
